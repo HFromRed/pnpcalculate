@@ -1,0 +1,8 @@
+# PnP 位姿估计实验依赖
+# 测试环境：Python 3.14 (/usr/bin/python3)，Ubuntu 26.04
+# 说明：几何实验不依赖 ROS、Gazebo 或仿真话题，仅需以下科学计算库。
+numpy>=1.24
+opencv-python>=4.8          # findChessboardCornersSB / solvePnP / Rodrigues / projectPoints
+matplotlib>=3.7             # 仅用于生成坐标与残差图件，不影响位姿计算
+
+# 实测通过版本：numpy 2.3.5 / opencv-python 4.10.0 / matplotlib 3.10.7
