@@ -18,11 +18,7 @@ def negative_depth():
 
 
 def wrong_scale():
-    """用真实 25 mm 渲染图，却按 50 mm 方格去解算，观察平移误差与重投影 RMS。
 
-    做法：物点整体放大 2 倍后解 PnP。理论上平移会近似放大 2 倍，而归一化
-    坐标不变，故重投影残差仍很小——直观展示尺度歧义。
-    """
     R = rotation(*np.deg2rad([12, -18, 8]))
     gray = render(R)
     pixels, est_R, est_t, residual = measure(gray, inner_points())  # 正确尺寸测量
@@ -39,7 +35,7 @@ def wrong_scale():
         "correct_translation_error_mm": float(1000 * np.linalg.norm(est_t - T)),
         "doubled_translation_error_mm": float(1000 * np.linalg.norm(t2 - T)),
         "correct_reprojection_rms_px": float(np.sqrt(np.mean(np.sum(residual ** 2, axis=1)))),
-        "note": "错误尺寸下平移约翻倍，但重投影 RMS 仍然很小：投影对得上不代表尺度对。",
+        "note": "注意一些投影问题",
     }
 
 
